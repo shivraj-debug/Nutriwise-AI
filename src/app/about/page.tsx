@@ -7,9 +7,9 @@ import Footer from "@/components/footer";
 function About() {
   const team = [
     {
-      name: "Nikhil Sahni",
+      name: "Shiv Raj",
       role: "Full Stack Developer",
-      image: "/nikhil.jpeg",
+      image: "/shiv.jpeg",
     },
     {
       name: "Harsh Thakur",
