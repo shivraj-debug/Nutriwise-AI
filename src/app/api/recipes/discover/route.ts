@@ -37,7 +37,10 @@ export async function GET(req: Request) {
     queryParams.append("apiKey", SPOONACULAR_API_KEY || "");
     queryParams.append("number", "10");
     queryParams.append("diet", user.dietPreference?.toLowerCase() || "");
-    queryParams.append("intolerances", user.foodAllergies.join(","));
+    queryParams.append(
+  "intolerances",
+  user.foodAllergies?.join(",") || ""
+);
     queryParams.append("cuisine", mapRegionToCuisine(user.region));
     queryParams.append("minProtein", nutritionGaps.needsProtein ? "25" : "0");
     queryParams.append(
@@ -51,6 +54,15 @@ export async function GET(req: Request) {
       `${SPOONACULAR_API}/complexSearch?${queryParams.toString()}`
     );
     const data = await response.json();
+
+    if (!data?.results || !Array.isArray(data.results)) {
+  console.error("Unexpected Spoonacular response:", data);
+  return NextResponse.json(
+    { error: "Invalid Spoonacular response", raw: data },
+    { status: 500 }
+  );
+}
+
 
     // Get detailed nutrition for each recipe
     const recipesWithNutrition = await Promise.all(
@@ -101,6 +113,15 @@ function calculateAverages(dailyLogs: any[]) {
     }),
     { calories: 0, protein: 0, fiber: 0, vitaminC: 0 }
   );
+
+  if (!dailyLogs.length) {
+  return {
+    calories: 0,
+    protein: 0,
+    fiber: 0,
+    vitaminC: 0,
+  };
+}
 
   return {
     calories: totals.calories / dailyLogs.length,

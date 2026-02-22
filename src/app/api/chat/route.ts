@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+    const model = genAI.getGenerativeModel({model:"gemini-2.5-flash"});
 
     const {name, gender, yearOfBirth, height, weight, bmi, physicalActivityLevel, goals, dietPreference, foodAllergies, foodsToAvoid} : any = user;
 

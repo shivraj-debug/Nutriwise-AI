@@ -16,7 +16,7 @@ export async function POST(req: Request) {
       (recipe: any) => recipe.Recipe_title
     );
 
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
     const prompt = `Given the following user preferences and this list of available recipes: ${availableRecipes.join(
       ", "
     )}, 
